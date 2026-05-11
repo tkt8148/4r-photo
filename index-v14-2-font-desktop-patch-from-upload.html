@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+
+<title>4R Kawaii Travel Memory Maker</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Ma+Shan+Zheng&family=Noto+Serif+TC:wght@700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+background:#f8efe2;
+color:#4a3425;
+}
+
+.app{
+max-width:900px;
+margin:auto;
+padding:18px;
+}
+
+.hero,
+.card{
+background:#fffaf3;
+border:2px solid #ead8bf;
+border-radius:30px;
+box-shadow:0 8px 22px rgba(124,89,52,.10);
+}
+
+.hero{
+padding:28px 18px;
+text-align:center;
+position:relative;
+overflow:hidden;
+}
+
+.hero:before{
+content:"✈︎  - - - - - - - - - - - - -  ☁︎";
+position:absolute;
+top:12px;
+left:20px;
+color:#c69c6d;
+font-size:18px;
+}
+
+h1{
+font-size:34px;
+margin:24px 0 10px;
+line-height:1.25;
+}
+
+.subtitle{
+font-size:16px;
+color:#87664b;
+line-height:1.7;
+}
+
+.card{
+padding:18px;
+margin-top:18px;
+}
+
+.section-title{
+text-align:center;
+font-size:23px;
+font-weight:900;
+margin-bottom:14px;
+}
+
+.upload-grid{
+display:grid;
+grid-template-columns:1fr;
+gap:16px;
+}
+
+.upload-box{
+background:#fff;
+border:3px dashed #dfc6a8;
+border-radius:24px;
+padding:16px;
+text-align:center;
+}
+
+.upload-box.ready{
+border-color:#7fbd7a;
+background:#f4fff1;
+}
+
+.upload-title{
+font-size:21px;
+font-weight:900;
+}
+
+.thumb{
+width:100%;
+aspect-ratio:4/3;
+background:#f2e5d3;
+border-radius:18px;
+display:flex;
+align-items:center;
+justify-content:center;
+overflow:hidden;
+margin:12px 0;
+font-weight:900;
+color:#8f6e53;
+}
+
+.thumb img{
+width:100%;
+height:100%;
+object-fit:contain;
+background:#fff;
+}
+
+input[type=file]{
+display:none;
+}
+
+.file-btn,
+.main-btn,
+.small-btn{
+border:none;
+border-radius:20px;
+font-weight:900;
+cursor:pointer;
+box-shadow:0 5px 0 rgba(92,60,34,.18);
+}
+
+.file-btn{
+display:block;
+background:#d79a5b;
+color:#fff;
+padding:15px;
+font-size:17px;
+}
+
+.main-btn{
+width:100%;
+padding:17px;
+margin-top:12px;
+font-size:18px;
+}
+
+.update{
+background:#8a5a33;
+color:#fff;
+}
+
+.download{
+background:#e58b4b;
+color:#fff;
+}
+
+.open{
+background:#f1d8b8;
+color:#5c3b24;
+}
+
+.fotomax{
+display:block;
+text-align:center;
+text-decoration:none;
+background:#2f7dd3;
+color:#fff;
+}
+
+.main-btn:disabled{
+opacity:.45;
+cursor:not-allowed;
+}
+
+.status{
+margin-top:10px;
+font-weight:900;
+line-height:1.5;
+}
+
+.ok{
+color:#2e8d4d;
+}
+
+.warn{
+color:#9a6a00;
+}
+
+.err{
+color:#c43d2f;
+}
+
+.info{
+font-size:13px;
+color:#8a6b52;
+margin-top:6px;
+}
+
+.ready-banner{
+display:none;
+background:#efffe9;
+color:#2e8d4d;
+border:2px solid #b7e2a8;
+border-radius:20px;
+padding:14px;
+margin-top:14px;
+font-weight:900;
+text-align:center;
+}
+
+.ready-banner.show{
+display:block;
+}
+
+.name-input,
+.text-input,
+.select-input{
+width:100%;
+padding:14px;
+border-radius:16px;
+border:2px solid #ead8bf;
+background:#fff;
+font-size:16px;
+color:#4a3425;
+}
+
+.label{
+display:block;
+margin:14px 0 8px;
+font-weight:900;
+}
+
+.name-preview{
+font-size:14px;
+color:#2e8d4d;
+font-weight:800;
+line-height:1.6;
+margin-top:8px;
+}
+
+.preview-wrap{
+width:100%;
+aspect-ratio:3/2;
+border-radius:22px;
+border:3px solid #dec3a0;
+background:#fff;
+overflow:hidden;
+}
+
+canvas{
+width:100%;
+height:auto;
+display:block;
+background:#fff;
+touch-action:none;
+}
+
+.controls{
+display:grid;
+grid-template-columns:1fr;
+gap:12px;
+margin-top:14px;
+}
+
+.control-box{
+background:#fff;
+border:2px solid #ead8bf;
+border-radius:20px;
+padding:12px;
+}
+
+.control-title{
+font-weight:900;
+margin-bottom:8px;
+}
+
+.row{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+}
+
+.small-btn{
+flex:1;
+min-width:84px;
+background:#f1d8b8;
+color:#5c3b24;
+padding:12px;
+}
+
+.small-btn.active{
+background:#8a5a33;
+color:#fff;
+}
+
+input[type=range]{
+width:100%;
+}
+
+.note{
+font-size:14px;
+line-height:1.8;
+color:#72543d;
+}
+
+.result{
+display:none;
+}
+
+.result.show{
+display:block;
+}
+
+.result img{
+width:100%;
+border-radius:20px;
+border:2px solid #ead8bf;
+background:#fff;
+margin-top:12px;
+}
+
+.debug{
+background:#fff4d8;
+border:2px solid #f0d28a;
+border-radius:18px;
+padding:12px;
+font-size:12px;
+white-space:pre-wrap;
+word-break:break-word;
+}
+
+.flow-box{
+background:#fff7df;
+border:2px solid #f0d28a;
+border-radius:20px;
+padding:14px;
+margin-top:14px;
+font-size:14px;
+line-height:1.8;
+font-weight:800;
+color:#76512d;
+}
+
+@media(min-width:720px){
+
+.upload-grid{
+grid-template-columns:1fr 1fr;
+}
+
+.controls{
+grid-template-columns:1fr 1fr;
+}
+
+h1{
+font-size:42px;
+}
+
+}
+
+
+/* v14.2 Patch: desktop responsive layout + cleaner CTA */
+#openBtn{display:none;}
+
+@media(min-width:1000px){
+  .app{
+    max-width:1280px;
+    display:grid;
+    grid-template-columns:minmax(560px,1.25fr) minmax(380px,.75fr);
+    gap:20px;
+    align-items:start;
+  }
+  .hero{grid-column:1/-1;}
+  .card{margin-top:0;}
+  #previewSection{
+    grid-column:1;
+    grid-row:2 / span 8;
+    position:sticky;
+    top:18px;
+    z-index:2;
+  }
+  main.app > section.card:not(#previewSection){grid-column:2;}
+  .preview-wrap{border-width:4px;}
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="app">
+
+<section class="hero">
+
+<h1>
+🧸 4R 旅行回憶沖曬工具
+</h1>
+
+<div class="subtitle">
+把旅程變成可愛 4R 明信片 ♡<br>
+上載兩張照片，先更新預覽，再確認輸出 JPEG。
+</div>
+
+<div style="font-size:32px;margin-top:12px;">
+✈️ 🧳 🐻 🐥 ☁️ 📮
+</div>
+
+</section>
+
+<section class="card">
+
+<div class="section-title">
+📸 Step 1：上載兩張照片
+</div>
+
+<div class="upload-grid">
+
+<div class="upload-box" id="boxA">
+
+<div class="upload-title">
+📮 左邊明信片
+</div>
+
+<div class="thumb" id="thumbA">
+🐻 尚未上載
+</div>
+
+<label class="file-btn">
+✈️ 選擇照片 A
+<input type="file" id="fileA" accept="image/*">
+</label>
+
+<div class="status" id="statusA">
+請上載照片 A
+</div>
+
+<div class="info" id="infoA"></div>
+
+</div>
+
+<div class="upload-box" id="boxB">
+
+<div class="upload-title">
+📮 右邊明信片
+</div>
+
+<div class="thumb" id="thumbB">
+🐥 尚未上載
+</div>
+
+<label class="file-btn">
+🧳 選擇照片 B
+<input type="file" id="fileB" accept="image/*">
+</label>
+
+<div class="status" id="statusB">
+請上載照片 B
+</div>
+
+<div class="info" id="infoB"></div>
+
+</div>
+
+</div>
+
+<div id="readyBanner" class="ready-banner">
+✅ 兩張照片已準備好，請到下方編輯及更新預覽
+</div>
+
+<label class="label">
+📁 檔案名稱
+</label>
+
+<input id="fileNameInput" class="name-input" type="text">
+
+<div id="fileNamePreview" class="name-preview"></div>
+
+<div id="mainStatus" class="status">
+等待上載照片
+</div>
+
+</section>
+
+<section class="card" id="previewSection">
+
+<div class="section-title">
+🖼️ Step 2：編輯 4R 預覽
+</div>
+
+<div class="preview-wrap">
+<canvas id="canvas" width="1800" height="1200"></canvas>
+</div>
+
+<div class="flow-box" id="flowStatus">
+
+✏️ 編輯中（尚未更新預覽）
+
+</div>
+
+<button id="updatePreviewBtn" class="main-btn update" disabled>
+✅ 更新預覽
+</button>
+
+<button id="downloadBtn" class="main-btn download" disabled>
+📥 確認最後版本並下載
+</button>
+
+<button id="openBtn" class="main-btn open" disabled>
+🖼️ 打開目前預覽圖
+</button>
+
+<div class="controls">
+
+<div class="control-box">
+
+<div class="control-title">
+🧸 左邊相片
+</div>
+
+<div class="row">
+
+<button class="small-btn active" id="fitA">
+Fit
+</button>
+
+<button class="small-btn" id="fillA">
+Fill
+</button>
+
+<button class="small-btn" id="resetA">
+Reset
+</button>
+
+</div>
+
+<div class="note">
+Zoom A
+</div>
+
+<input
+type="range"
+id="zoomA"
+min="1"
+max="3"
+step="0.01"
+value="1">
+
+</div>
+
+<div class="control-box">
+
+<div class="control-title">
+🐥 右邊相片
+</div>
+
+<div class="row">
+
+<button class="small-btn active" id="fitB">
+Fit
+</button>
+
+<button class="small-btn" id="fillB">
+Fill
+</button>
+
+<button class="small-btn" id="resetB">
+Reset
+</button>
+
+</div>
+
+<div class="note">
+Zoom B
+</div>
+
+<input
+type="range"
+id="zoomB"
+min="1"
+max="3"
+step="0.01"
+value="1">
+
+</div>
+
+<div class="control-box">
+
+<div class="control-title">
+🖼️ 白邊粗幼
+</div>
+
+<input
+type="range"
+id="safeSlider"
+min="10"
+max="90"
+value="28">
+
+<div class="note" id="safeText">
+目前白邊：28px
+</div>
+
+</div>
+
+<div class="control-box">
+
+<div class="control-title">
+🧭 橫相方向
+</div>
+
+<div class="row">
+
+<button class="small-btn active" id="autoRotateOn">
+自動轉直
+</button>
+
+<button class="small-btn" id="autoRotateOff">
+保持原向
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<p class="note">
+
+手指可拖動相片或文字。<br>
+修改後需要重新按「更新預覽」，才能正式輸出 JPEG。
+
+</p>
+
+</section>
+
+<section class="card">
+
+<div class="section-title">
+✍️ Step 3：旅行標題
+</div>
+
+<label class="label">
+輸入旅行標題
+</label>
+
+<input
+id="textInput"
+class="text-input"
+type="text"
+placeholder="例如：Tokyo Family Trip">
+
+<div class="row" style="margin-top:12px;">
+
+<select id="fontSelect" class="select-input">
+
+<option value="cute">
+娃娃圓體
+</option>
+
+<option value="comic">
+Comics 手寫感
+</option>
+
+<option value="times">
+Serif 明信片
+</option>
+
+</select>
+
+<select id="textColor" class="select-input">
+
+<option value="#ff7eb6">
+粉色
+</option>
+
+<option value="#8a5a33">
+奶茶色
+</option>
+
+<option value="#5b8ac7">
+淺藍
+</option>
+
+<option value="#ffffff">
+白色
+</option>
+
+<option value="#111111">
+黑色
+</option>
+
+</select>
+
+</div>
+
+<button id="addTextBtn" class="main-btn update">
+✍️ 加入旅行標題
+</button>
+
+</section>
+
+<section class="card">
+
+<div class="section-title">
+🧸 Step 4：可愛貼紙
+</div>
+
+<div class="row">
+
+<button class="small-btn stickerBtn">
+✈️
+</button>
+
+<button class="small-btn stickerBtn">
+☁️
+</button>
+
+<button class="small-btn stickerBtn">
+🐻
+</button>
+
+<button class="small-btn stickerBtn">
+🐥
+</button>
+
+<button class="small-btn stickerBtn">
+❤️
+</button>
+
+<button class="small-btn stickerBtn">
+⭐
+</button>
+
+</div>
+
+</section>
+
+<section class="card">
+
+<div class="section-title">
+🎛️ Step 5：已選文字 / 貼紙調整
+</div>
+
+<p class="note">
+先點選預覽圖上的文字或貼紙，再調整大小 / 旋轉 / 刪除。
+</p>
+
+<label class="label">
+大小
+</label>
+
+<input
+type="range"
+id="layerScale"
+min="0.4"
+max="3"
+step="0.01"
+value="1">
+
+<label class="label">
+旋轉
+</label>
+
+<input
+type="range"
+id="layerRotate"
+min="-180"
+max="180"
+step="1"
+value="0">
+
+<button id="deleteLayerBtn" class="main-btn open">
+🗑️ 刪除已選圖層
+</button>
+
+</section>
+
+<section class="card result" id="resultSection">
+
+<div class="section-title">
+✅ JPEG 已下載完成
+</div>
+
+<p class="note">
+Android 如相簿找不到，請到 Files / 檔案 → Downloads / 下載 查看。
+</p>
+
+<img id="resultImage" alt="4R 成果圖">
+
+<a
+class="main-btn fotomax"
+href="https://www.fotomax.com/zh-hk/photo-printing"
+target="_blank">
+
+🏪 前往快圖美沖曬 4R 相片
+
+</a>
+
+</section>
+
+<section class="card">
+
+<div class="section-title">
+🏪 沖曬建議
+</div>
+
+<p class="note">
+建議：4R、無框、填滿、不作改色。<br>
+不要選「完整顯示」，否則整張 4R 可能被縮細。<br>
+本工具輸出為 1800 × 1200 px 橫向 4R JPEG。
+</p>
+
+</section>
+
+<section class="card">
+
+<details>
+
+<summary style="font-weight:900;">
+Debug 資訊
+</summary>
+
+<div class="debug" id="debugBox">
+等待操作
+</div>
+
+</details>
+
+</section>
+
+</main>
+
+<script>
+
+const W = 1800;
+const H = 1200;
+const CUT = 900;
+const HALF = 900;
+const JPEG_Q = 0.98;
+
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+const el = id => document.getElementById(id);
+
+let SAFE = 28;
+let imgA = null;
+let imgB = null;
+let finalUrl = "";
+let previewConfirmed = false;
+let dirty = true;
+let autoRotate = true;
+
+let activeMode = null;
+let activeSlot = null;
+let selectedLayer = null;
+let lastX = 0;
+let lastY = 0;
+
+let downloadCount = 0;
+let lastBase = "";
+
+let layers = [];
+
+const state = {
+A:{mode:"fit",zoom:1,x:0,y:0},
+B:{mode:"fit",zoom:1,x:0,y:0}
+};
+
+init();
+
+if(document.fonts){
+  document.fonts.ready.then(()=>{
+    renderEditor();
+    updateDebug("字體已載入 / Fonts ready");
+  });
+}
+
+function pad(n){
+return String(n).padStart(2,"0");
+}
+
+function defaultBaseName(){
+const d = new Date();
+return `travel-memory-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}`;
+}
+
+function cleanName(v){
+return (v || defaultBaseName())
+.trim()
+.replace(/\.jpg$/i,"")
+.replace(/[\\/:*?"<>|]+/g,"-")
+.replace(/\s+/g,"-")
+|| defaultBaseName();
+}
+
+function updateFileNamePreview(){
+const base = cleanName(el("fileNameInput").value);
+el("fileNamePreview").textContent =
+`✅ 檔案名稱：${base}.jpg；第二張會自動變成 ${base}-2.jpg`;
+
+if(base !== lastBase){
+downloadCount = 0;
+lastBase = base;
+}
+}
+
+function makeFileName(){
+const base = cleanName(el("fileNameInput").value);
+
+if(base !== lastBase){
+downloadCount = 0;
+lastBase = base;
+}
+
+downloadCount++;
+
+return downloadCount === 1
+? `${base}.jpg`
+: `${base}-${downloadCount}.jpg`;
+}
+
+function init(){
+
+el("fileNameInput").value = defaultBaseName();
+lastBase = cleanName(el("fileNameInput").value);
+
+el("fileNameInput").oninput = ()=>{
+updateFileNamePreview();
+setDirty("✅ 已接受檔案名稱設定，請重新更新預覽");
+};
+
+updateFileNamePreview();
+
+clearCanvas();
+drawCut();
+
+bindUpload("A");
+bindUpload("B");
+bindPhotoControls();
+bindCanvas();
+bindDesignControls();
+
+el("updatePreviewBtn").onclick = confirmPreview;
+el("downloadBtn").onclick = download;
+el("openBtn").onclick = openResult;
+
+updateFlow("✏️ 編輯中（尚未更新預覽）","warn");
+updateDebug("初始化完成");
+
+}
+
+function msg(t,type=""){
+const m = el("mainStatus");
+m.textContent = t;
+m.className = "status " + type;
+}
+
+function updateFlow(text,type="warn"){
+const box = el("flowStatus");
+box.textContent = text;
+box.className = "flow-box " + type;
+}
+
+function setDirty(text="⚠️ 已修改內容，請重新更新預覽"){
+dirty = true;
+previewConfirmed = false;
+el("downloadBtn").disabled = true;
+el("openBtn").disabled = true;
+el("updatePreviewBtn").disabled = !(imgA && imgB);
+updateFlow(text,"warn");
+msg(text,"warn");
+renderEditor();
+}
+
+function setPreviewReady(){
+dirty = false;
+previewConfirmed = true;
+el("downloadBtn").disabled = false;
+el("openBtn").disabled = false;
+updateFlow("👀 預覽已更新，可以確認最後版本並下載","ok");
+msg("👀 預覽已更新，可以確認最後版本並下載","ok");
+}
+
+function clearCanvas(){
+ctx.clearRect(0,0,W,H);
+ctx.fillStyle = "#fff";
+ctx.fillRect(0,0,W,H);
+}
+
+function drawCut(){
+ctx.save();
+ctx.strokeStyle = "#d3d3d3";
+ctx.lineWidth = 3;
+ctx.setLineDash([18,18]);
+ctx.beginPath();
+ctx.moveTo(CUT,0);
+ctx.lineTo(CUT,H);
+ctx.stroke();
+ctx.restore();
+}
+
+function bindUpload(slot){
+
+el("file"+slot).addEventListener("change",async e=>{
+
+const file = e.target.files[0];
+
+if(!file) return;
+
+setUpload(slot,"⏳ 載入中...","",false);
+
+try{
+
+const c = await loadImage(file);
+
+if(slot==="A"){
+imgA = c;
+}else{
+imgB = c;
+}
+
+setUpload(
+slot,
+`✅ 照片 ${slot} 已上載完成`,
+`${c.width} × ${c.height} px`,
+true
+);
+
+showThumb(slot,c);
+updateReady();
+setDirty(`✅ 照片 ${slot} 已上載，請更新預覽`);
+
+}catch(err){
+
+setUpload(
+slot,
+"❌ 載入失敗",
+"請更換圖片",
+false
+);
+
+msg("圖片載入失敗","err");
+
+}
+
+e.target.value = "";
+
+});
+
+}
+
+function setUpload(slot,text,info,ready){
+
+el("status"+slot).textContent = text;
+
+el("status"+slot).className =
+"status " + (ready ? "ok" : "warn");
+
+el("info"+slot).textContent = info;
+
+el("box"+slot).classList.toggle("ready",ready);
+
+}
+
+function showThumb(slot,c){
+
+el("thumb"+slot).innerHTML =
+'<img src="' + c.toDataURL("image/jpeg",0.75) + '">';
+
+}
+
+async function loadImage(file){
+
+if("createImageBitmap" in window){
+
+try{
+
+const bm =
+await createImageBitmap(
+file,
+{imageOrientation:"from-image"}
+);
+
+const c =
+document.createElement("canvas");
+
+c.width = bm.width;
+c.height = bm.height;
+
+c.getContext("2d")
+.drawImage(bm,0,0);
+
+if(bm.close) bm.close();
+
+return c;
+
+}catch(e){}
+
+}
+
+return new Promise((res,rej)=>{
+
+const url =
+URL.createObjectURL(file);
+
+const img =
+new Image();
+
+img.onload = ()=>{
+
+URL.revokeObjectURL(url);
+
+const c =
+document.createElement("canvas");
+
+c.width =
+img.naturalWidth;
+
+c.height =
+img.naturalHeight;
+
+c.getContext("2d")
+.drawImage(img,0,0);
+
+res(c);
+
+};
+
+img.onerror = ()=>rej();
+
+img.src = url;
+
+});
+
+}
+
+function updateReady(){
+
+const ready =
+imgA && imgB;
+
+el("readyBanner")
+.classList.toggle("show",ready);
+
+el("updatePreviewBtn")
+.disabled = !ready;
+
+}
+
+function bindPhotoControls(){
+
+["A","B"].forEach(s=>{
+
+el("fit"+s).onclick = ()=>{
+setMode(s,"fit");
+};
+
+el("fill"+s).onclick = ()=>{
+setMode(s,"fill");
+};
+
+el("reset"+s).onclick = ()=>{
+resetSlot(s);
+};
+
+el("zoom"+s).oninput = e=>{
+
+state[s].zoom =
+parseFloat(e.target.value);
+
+setDirty("⚠️ 已調整 Zoom，請更新預覽");
+
+};
+
+});
+
+el("safeSlider").oninput = e=>{
+
+SAFE =
+parseInt(e.target.value);
+
+el("safeText").textContent =
+`目前白邊：${SAFE}px`;
+
+setDirty("⚠️ 已調整白邊，請更新預覽");
+
+};
+
+el("autoRotateOn").onclick = ()=>{
+
+autoRotate = true;
+toggleAuto();
+setDirty("⚠️ 已改變橫相方向設定，請更新預覽");
+
+};
+
+el("autoRotateOff").onclick = ()=>{
+
+autoRotate = false;
+toggleAuto();
+setDirty("⚠️ 已改變橫相方向設定，請更新預覽");
+
+};
+
+}
+
+function toggleAuto(){
+
+el("autoRotateOn")
+.classList.toggle("active",autoRotate);
+
+el("autoRotateOff")
+.classList.toggle("active",!autoRotate);
+
+}
+
+function setMode(s,mode){
+
+state[s].mode = mode;
+
+el("fit"+s)
+.classList.toggle("active",mode==="fit");
+
+el("fill"+s)
+.classList.toggle("active",mode==="fill");
+
+setDirty("⚠️ 已改變 Fit / Fill，請更新預覽");
+
+}
+
+function resetSlot(s){
+
+state[s] = {
+mode:"fit",
+zoom:1,
+x:0,
+y:0
+};
+
+el("zoom"+s).value = 1;
+
+el("fit"+s).classList.add("active");
+el("fill"+s).classList.remove("active");
+
+setDirty("⚠️ 已 Reset 相片，請更新預覽");
+
+}
+
+function bindDesignControls(){
+
+el("addTextBtn").onclick = ()=>{
+
+const t =
+el("textInput").value.trim();
+
+if(!t){
+
+msg("請先輸入文字","err");
+return;
+
+}
+
+layers.push({
+type:"text",
+text:t,
+x:900,
+y:1050,
+scale:1,
+rot:0,
+color:el("textColor").value,
+font:el("fontSelect").value
+});
+
+selectedLayer =
+layers.length - 1;
+
+syncLayerControls();
+
+setDirty("⚠️ 已加入文字，請更新預覽");
+
+};
+
+document
+.querySelectorAll(".stickerBtn")
+.forEach(btn=>{
+
+btn.onclick = ()=>{
+
+layers.push({
+type:"sticker",
+text:btn.textContent,
+x:900,
+y:620,
+scale:1.4,
+rot:0,
+color:"#111",
+font:"cute"
+});
+
+selectedLayer =
+layers.length - 1;
+
+syncLayerControls();
+
+setDirty("⚠️ 已加入貼紙，請更新預覽");
+
+};
+
+});
+
+el("fontSelect").onchange = ()=>{
+
+if(selectedLayer !== null && layers[selectedLayer].type === "text"){
+
+layers[selectedLayer].font =
+el("fontSelect").value;
+
+setDirty("⚠️ 已改變字體，請更新預覽");
+
+}
+
+};
+
+el("textColor").onchange = ()=>{
+
+if(selectedLayer !== null && layers[selectedLayer].type === "text"){
+
+layers[selectedLayer].color =
+el("textColor").value;
+
+setDirty("⚠️ 已改變文字顏色，請更新預覽");
+
+}
+
+};
+
+el("layerScale").oninput = e=>{
+
+if(selectedLayer !== null){
+
+layers[selectedLayer].scale =
+parseFloat(e.target.value);
+
+setDirty("⚠️ 已調整圖層大小，請更新預覽");
+
+}
+
+};
+
+el("layerRotate").oninput = e=>{
+
+if(selectedLayer !== null){
+
+layers[selectedLayer].rot =
+parseFloat(e.target.value);
+
+setDirty("⚠️ 已旋轉圖層，請更新預覽");
+
+}
+
+};
+
+el("deleteLayerBtn").onclick = ()=>{
+
+if(selectedLayer !== null){
+
+layers.splice(selectedLayer,1);
+selectedLayer = null;
+
+setDirty("⚠️ 已刪除圖層，請更新預覽");
+
+}
+
+};
+
+}
+
+function syncLayerControls(){
+
+if(selectedLayer === null) return;
+
+el("layerScale").value =
+layers[selectedLayer].scale;
+
+el("layerRotate").value =
+layers[selectedLayer].rot;
+
+if(layers[selectedLayer].type === "text"){
+
+el("fontSelect").value =
+layers[selectedLayer].font;
+
+el("textColor").value =
+layers[selectedLayer].color;
+
+}
+
+}
+
+function bindCanvas(){
+
+canvas.addEventListener("pointerdown",e=>{
+
+try{
+canvas.setPointerCapture(e.pointerId);
+}catch(err){}
+
+const p =
+getCanvasPoint(e);
+
+selectedLayer =
+hitLayer(p.x,p.y);
+
+if(selectedLayer !== null){
+
+activeMode = "layer";
+syncLayerControls();
+
+}else{
+
+activeMode = "photo";
+activeSlot =
+p.x < CUT ? "A" : "B";
+
+}
+
+lastX = p.x;
+lastY = p.y;
+
+renderEditor();
+
+});
+
+canvas.addEventListener("pointermove",e=>{
+
+if(activeMode === null) return;
+
+const p =
+getCanvasPoint(e);
+
+if(activeMode === "layer" && selectedLayer !== null){
+
+layers[selectedLayer].x +=
+p.x - lastX;
+
+layers[selectedLayer].y +=
+p.y - lastY;
+
+}else if(activeMode === "photo"){
+
+if(
+(activeSlot==="A" && imgA) ||
+(activeSlot==="B" && imgB)
+){
+
+state[activeSlot].x +=
+p.x - lastX;
+
+state[activeSlot].y +=
+p.y - lastY;
+
+}
+
+}
+
+lastX = p.x;
+lastY = p.y;
+
+setDirty("⚠️ 已移動內容，請更新預覽");
+
+});
+
+canvas.addEventListener("pointerup",()=>{
+
+activeMode = null;
+activeSlot = null;
+
+});
+
+canvas.addEventListener("pointercancel",()=>{
+
+activeMode = null;
+activeSlot = null;
+
+});
+
+}
+
+function getCanvasPoint(e){
+
+const r =
+canvas.getBoundingClientRect();
+
+return {
+x:(e.clientX-r.left)*canvas.width/r.width,
+y:(e.clientY-r.top)*canvas.height/r.height
+};
+
+}
+
+function hitLayer(x,y){
+
+for(let i=layers.length-1;i>=0;i--){
+
+const l = layers[i];
+
+const dx = x - l.x;
+const dy = y - l.y;
+
+if(Math.sqrt(dx*dx+dy*dy) < 140*l.scale){
+
+return i;
+
+}
+
+}
+
+return null;
+
+}
+
+function confirmPreview(){
+
+renderFinal(false);
+
+finalUrl =
+canvas.toDataURL("image/jpeg",JPEG_Q);
+
+el("resultImage").src =
+finalUrl;
+
+setPreviewReady();
+
+updateDebug("預覽已更新");
+
+}
+
+function renderEditor(){
+
+renderFinal(true);
+
+}
+
+function renderFinal(showSelection){
+
+clearCanvas();
+
+if(imgA){
+drawSlot(
+imgA,
+0,
+0,
+HALF,
+H,
+state.A
+);
+}
+
+if(imgB){
+drawSlot(
+imgB,
+HALF,
+0,
+HALF,
+H,
+state.B
+);
+}
+
+drawLayers(showSelection);
+
+drawCut();
+
+}
+
+function drawSlot(img,slotX,slotY,slotW,slotH,st){
+
+ctx.save();
+
+ctx.fillStyle = "#fff";
+ctx.fillRect(slotX,slotY,slotW,slotH);
+
+let x = slotX + SAFE;
+let y = slotY + SAFE;
+
+let w = slotW - SAFE*2;
+let h = slotH - SAFE*2;
+
+ctx.beginPath();
+ctx.rect(x,y,w,h);
+ctx.clip();
+
+const landscape =
+autoRotate &&
+img.width > img.height;
+
+const effW =
+landscape ? img.height : img.width;
+
+const effH =
+landscape ? img.width : img.height;
+
+const base =
+st.mode === "fill"
+? Math.max(w/effW,h/effH)
+: Math.min(w/effW,h/effH);
+
+const scale =
+base * st.zoom;
+
+const dw =
+effW * scale;
+
+const dh =
+effH * scale;
+
+const dx =
+x + (w-dw)/2 + st.x;
+
+const dy =
+y + (h-dh)/2 + st.y;
+
+if(landscape){
+
+ctx.translate(
+dx + dw/2,
+dy + dh/2
+);
+
+ctx.rotate(Math.PI/2);
+
+ctx.drawImage(
+img,
+-dh/2,
+-dw/2,
+dh,
+dw
+);
+
+}else{
+
+ctx.drawImage(
+img,
+dx,
+dy,
+dw,
+dh
+);
+
+}
+
+ctx.restore();
+
+}
+
+function drawLayers(showSelection){
+
+layers.forEach((l,i)=>{
+
+ctx.save();
+
+ctx.translate(l.x,l.y);
+
+ctx.rotate(
+l.rot*Math.PI/180
+);
+
+ctx.scale(
+l.scale,
+l.scale
+);
+
+ctx.textAlign = "center";
+ctx.textBaseline = "middle";
+
+if(l.type === "text"){
+
+ctx.lineJoin = "round";
+
+if(l.font === "cute"){
+
+ctx.font =
+'900 72px "Zen Maru Gothic","Microsoft JhengHei",sans-serif';
+
+ctx.lineWidth = 16;
+
+}else if(l.font === "comic"){
+
+ctx.font =
+'76px "Ma Shan Zheng","Comic Sans MS",cursive';
+
+ctx.lineWidth = 12;
+
+}else{
+
+ctx.font =
+'italic 66px "Noto Serif TC","Times New Roman",serif';
+
+ctx.lineWidth = 9;
+
+}
+
+ctx.strokeStyle = "#ffffff";
+
+ctx.shadowColor =
+"rgba(0,0,0,.22)";
+
+ctx.shadowBlur = 10;
+
+ctx.strokeText(
+l.text,
+0,
+0
+);
+
+ctx.fillStyle =
+l.color;
+
+ctx.fillText(
+l.text,
+0,
+0
+);
+
+}else{
+
+ctx.font = "80px serif";
+
+ctx.fillText(
+l.text,
+0,
+0
+);
+
+}
+
+if(
+showSelection &&
+i === selectedLayer
+){
+
+ctx.shadowBlur = 0;
+
+ctx.strokeStyle = "#2f7dd3";
+
+ctx.lineWidth = 4;
+
+ctx.setLineDash([8,6]);
+
+ctx.strokeRect(
+-130,
+-55,
+260,
+110
+);
+
+}
+
+ctx.restore();
+
+});
+
+}
+
+function download(){
+
+if(!previewConfirmed){
+
+msg(
+"請先更新預覽",
+"err"
+);
+
+return;
+
+}
+
+const a =
+document.createElement("a");
+
+a.href = finalUrl;
+
+a.download =
+makeFileName();
+
+document.body.appendChild(a);
+
+a.click();
+
+a.remove();
+
+el("resultSection")
+.classList.add("show");
+
+msg(
+"✅ JPEG 已下載完成",
+"ok"
+);
+
+updateFlow(
+"✅ JPEG 已下載完成",
+"ok"
+);
+
+updateFileNamePreview();
+
+el("resultSection")
+.scrollIntoView({
+behavior:"smooth"
+});
+
+updateDebug("JPEG 已下載");
+
+}
+
+function openResult(){
+
+if(!finalUrl){
+
+msg(
+"請先更新預覽",
+"err"
+);
+
+return;
+
+}
+
+const win =
+window.open();
+
+if(win){
+
+win.document.write(
+`<img src="${finalUrl}" style="width:100%;display:block;background:#fff;">`
+);
+
+win.document.close();
+
+}else{
+
+msg(
+"瀏覽器阻止開啟",
+"err"
+);
+
+}
+
+}
+
+function updateDebug(t){
+
+el("debugBox").textContent =
+
+`${t}
+
+Canvas:
+${canvas.width} × ${canvas.height}
+
+4R:
+1800 × 1200
+
+SAFE:
+${SAFE}px
+
+Layers:
+${layers.length}
+
+Filename:
+${cleanName(el("fileNameInput").value)}
+
+Downloads:
+${downloadCount}
+
+A:
+${imgA ? imgA.width+"×"+imgA.height : "未上載"}
+
+B:
+${imgB ? imgB.width+"×"+imgB.height : "未上載"}
+
+${navigator.userAgent}`;
+
+}
+
+</script>
+
+</body>
+</html>
+
